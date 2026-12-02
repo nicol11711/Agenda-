@@ -1,0 +1,151 @@
+﻿/* Colores y estilos generales */
+:root {
+    color-scheme: light;
+    --fondo: #f1f5f9;
+    --texto: #172641;
+    --secundario: #485972;
+    --acento: #1849ba;
+    --borde: #a6b5c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.contenedor {
+    width: min(calc(100% - 2rem), 42rem);
+    margin-inline: auto;
+}
+
+.encabezado {
+    padding: 2rem 0 3rem;
+    background: #142b53;
+    color: white;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+}
+
+main { padding-block: 1.5rem 3rem; }
+
+.panel {
+    padding: clamp(1rem, 4vw, 2rem);
+    background: white;
+    border: 1px solid #dbe4ef;
+    border-radius: 1rem;
+}
+
+.panel + .panel { margin-top: 1rem; }
+
+h2 {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+}
+
+/* Campos y controles del formulario */
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--borde);
+    border-radius: 0.5rem;
+    color: inherit;
+    font: inherit;
+}
+
+#formulario-evento > button { margin-top: 1rem; }
+
+button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--acento);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { background: #123a96; }
+
+:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+}
+
+/* Lista de eventos y mensajes */
+#lista-vacia, .aviso { color: var(--secundario); }
+
+#lista-vacia, #lista-eventos { margin: 0; }
+
+.aviso { margin: 0.75rem 0 0; }
+.aviso:empty { margin: 0; }
+
+#lista-eventos {
+    padding: 0;
+    list-style: none;
+}
+
+#lista-eventos li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-left: 3px solid var(--acento);
+    border-radius: 0.35rem;
+    background: #f1f5fd;
+    overflow-wrap: anywhere;
+}
+
+#lista-eventos li + li { margin-top: 0.65rem; }
+.nombre-evento, .editor-evento {
+    flex: 1;
+    min-width: 0;
+}
+
+.editor-evento {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.boton-icono {
+    flex: 0 0 2.75rem;
+    padding: 0;
+    background: white;
+    color: var(--texto);
+    border: 1px solid var(--borde);
+}
+
+.boton-icono:hover { background: #e2ebfb; }
+
+@media (max-width: 30rem) {
+    #formulario-evento > button { width: 100%; }
+}
+
+/* Asa e indicador de la posición de destino */
+.asa-evento {
+    cursor: grab;
+    font-size: 1.35rem;
+    touch-action: none;
+    user-select: none;
+}
+
+.asa-evento:active { cursor: grabbing; }
+.fila-arrastrada { opacity: 0.55; }
+.destino-reordenar { box-shadow: 0 -3px var(--acento); }
+.destino-final > li:last-child { box-shadow: 0 3px var(--acento); }
